@@ -1,6 +1,11 @@
 \name{NEWS}
 \title{News for Package \pkg{sccomp}}
 
+\section{News in version 2.5.6}{
+\itemize{
+    \item Fixed NA handling in design matrices used by \code{sccomp_predict()} and \code{sccomp_replicate()} when \code{accept_NA_as_average_effect = TRUE}. Missing values were previously detected by matching the substring \code{"NA"} in column names, which incorrectly dropped or zeroed real levels and covariates whose names contain \code{"NA"} (for example \code{protocol = "snRNA"} or a level \code{"NAIVE"}). Missing values are now coded with a non-colliding sentinel, so only true missing-value columns are averaged and removed.
+}}
+
 \section{News in version 2.5.4}{
 \itemize{
     \item Documentation now uses "centered log-ratio" (CLR) instead of "logit" to describe the unconstrained scale.
