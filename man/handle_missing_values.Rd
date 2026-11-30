@@ -4,12 +4,14 @@
 \alias{handle_missing_values}
 \title{Handle missing values in a data frame}
 \usage{
-handle_missing_values(data)
+handle_missing_values(data, na_level = "NA")
 }
 \arguments{
 \item{data}{A data frame holding the formula covariates, with categorical
 columns already declared as factors over the fitted levels and continuous
 columns already z-scored against the fitted rows}
+
+\item{na_level}{Sentinel factor level that replaces NA in categorical columns}
 }
 \value{
 A data frame with missing values handled:

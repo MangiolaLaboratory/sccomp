@@ -2007,6 +2007,7 @@ inv_softmax = function(proportions) {
 #' @param data A data frame holding the formula covariates, with categorical
 #'   columns already declared as factors over the fitted levels and continuous
 #'   columns already z-scored against the fitted rows
+#' @param na_level Sentinel factor level that replaces NA in categorical columns
 #' @return A data frame with missing values handled:
 #'   - categorical: NA becomes a real "NA" level, last in the ordering, which the
 #'     caller spreads evenly over the declared levels
