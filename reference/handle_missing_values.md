@@ -7,7 +7,7 @@ to the mean of a continuous one.
 ## Usage
 
 ``` r
-handle_missing_values(data)
+handle_missing_values(data, na_level = "NA")
 ```
 
 ## Arguments
@@ -17,6 +17,10 @@ handle_missing_values(data)
   A data frame holding the formula covariates, with categorical columns
   already declared as factors over the fitted levels and continuous
   columns already z-scored against the fitted rows
+
+- na_level:
+
+  Sentinel factor level that replaces NA in categorical columns
 
 ## Value
 

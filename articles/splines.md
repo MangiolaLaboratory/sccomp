@@ -159,7 +159,7 @@ pred <- fit |>
   sccomp_predict(new_data = grid, number_of_draws = 200)
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.771 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.94 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 
 head(pred)
@@ -250,7 +250,7 @@ fit |>
 #> Loading model from cache...
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.048 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.068 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 #> # A tibble: 36 × 7
 #>    cell_group from  to    c_effect c_lower c_upper    c_FDR
@@ -291,7 +291,7 @@ fit |>
 #> Loading model from cache...
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.628 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.811 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 #> # A tibble: 36 × 7
 #>    cell_group from   to     c_effect c_lower c_upper    c_FDR
@@ -340,7 +340,7 @@ pred_k3 <- fit_k3 |>
   sccomp_predict(new_data = grid, number_of_draws = 200)
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.709 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.928 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 ```
 
@@ -501,7 +501,7 @@ pred_fs <- fit_fs |>
   sccomp_predict(new_data = grid_fs, number_of_draws = 200)
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 1.063 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 1.408 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 
 head(pred_fs)
@@ -606,7 +606,7 @@ would be misleading.
     #> [1] stats     graphics  grDevices utils     datasets  methods   base     
     #> 
     #> other attached packages:
-    #> [1] sccomp_2.5.5      instantiate_0.2.4 ggplot2_4.0.4     tidyr_1.3.2      
+    #> [1] sccomp_2.5.6      instantiate_0.2.4 ggplot2_4.0.4     tidyr_1.3.2      
     #> [5] dplyr_1.2.1      
     #> 
     #> loaded via a namespace (and not attached):
@@ -615,7 +615,7 @@ would be misleading.
     #>  [5] SingleCellExperiment_1.36.0 tensorA_0.36.2.1           
     #>  [7] digest_0.6.39               lifecycle_1.0.5            
     #>  [9] processx_3.10.0             magrittr_2.0.5             
-    #> [11] posterior_1.8.0             compiler_4.6.2             
+    #> [11] posterior_1.8.1             compiler_4.6.2             
     #> [13] rlang_1.3.0                 sass_0.5.0                 
     #> [15] tools_4.6.2                 utf8_1.2.6                 
     #> [17] yaml_2.3.12                 data.table_1.18.6.1        
@@ -651,7 +651,7 @@ would be misleading.
     #> [77] backports_1.5.1             bslib_0.12.0               
     #> [79] Rcpp_1.1.2                  nlme_3.1-171               
     #> [81] SparseArray_1.13.5          checkmate_2.3.4            
-    #> [83] mgcv_1.9-4                  xfun_0.62                  
+    #> [83] mgcv_1.9-4                  xfun_0.63                  
     #> [85] fs_2.1.0                    MatrixGenerics_1.26.0      
     #> [87] forcats_1.0.1               prettydoc_0.4.1            
     #> [89] pkgconfig_2.0.3
