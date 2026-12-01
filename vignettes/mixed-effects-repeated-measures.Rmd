@@ -1,0 +1,227 @@
+---
+title: "Mixed-effect models for repeated measurements"
+author: "Stefano Mangiola"
+date: "`r Sys.Date()`"
+package: sccomp
+output:
+  prettydoc::html_pretty:
+    theme: cayman
+    toc: yes
+    toc_depth: 2
+    number_sections: yes
+    fig_caption: yes
+    df_print: paged
+abstract: >
+  Cell-type proportions are often measured more than once in the same donor,
+  across tumour cores, serial biopsies, or regions of interest. This vignette
+  shows how to keep those repeated samples in the analysis with a patient
+  random intercept, then contrasts and predictions, following the NeoTRIP TMA
+  case study.
+vignette: >
+  %\VignetteIndexEntry{Mixed-effect models for repeated measurements}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment  = "#>",
+  fig.width  = 7,
+  fig.height = 4.5,
+  dpi = 110,
+  message = FALSE,
+  warning = FALSE
+)
+run_vignette <- instantiate::stan_cmdstan_exists()
+load("long-mixed-effects-repeated-measures.rda")
+```
+
+# Why repeated measurements need mixed effects
+
+Cell proportions are often measured more than once in the same donor, for
+example across tumour cores or serial biopsies. Those observations are
+correlated. Averaging cores to one value per patient removes ROI-level
+variation. `sccomp` accepts mixed-effects designs.
+
+The usual pattern for tissue microarrays and similar nested designs is:
+
+- treat each ROI (or core) as one compositional **sample**
+- model fixed effects of interest (arm, visit, response, …)
+- add a **patient random intercept** `(1 | PatientID)` so repeated ROIs from the
+  same donor shrink toward a shared baseline
+
+That is the same design used in the NeoTRIP imaging-mass-cytometry case study
+([tidyomics blog post](https://tidyomics.github.io/tidyomicsBlog/posts/2026-10-23-sccomp-neotrip-compositional-dynamics/)).
+
+<img src="tma-cores.png" width="50%" alt="Tissue microarray cores highlighting M2 macrophages, PD-L1-positive APCs, and other immune cells."/>
+
+# Design pattern
+
+For a longitudinal or multi-core study the compositional formula looks like:
+
+```{r show-formula, eval=FALSE}
+~ Arm * BiopsyPhase * pCR + (1 | PatientID)
+```
+
+| Role | Column | Notes |
+|------|--------|-------|
+| Sample | `ROI_id` | One compositional observation per ROI |
+| Counts | `count` | Cells of that phenotype in the ROI |
+| Phenotype | `cell_group` | Cell type / cluster label |
+| Grouping | `PatientID` | Random intercept for repeated measures |
+| Fixed effects | `Arm`, `BiopsyPhase`, `pCR`, … | Design of interest |
+
+Several ROIs can share one biopsy timepoint. The random intercept accounts for
+baseline differences across individuals without collapsing ROIs first.
+
+# Worked example on a nested cohort
+
+The full NeoTRIP fit is too large for a package vignette. Here `long` is a
+small nested cohort with the same structure: patients, visits, and several ROIs
+per visit (one row per ROI × cell type).
+
+```{r load-libs}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(sccomp)
+
+long
+```
+
+## Fit the mixed-effects model
+
+```{r fit-mixed, eval=run_vignette}
+fit <- long |>
+  sccomp_estimate(
+    formula_composition = ~ Arm * BiopsyPhase * pCR + (1 | PatientID),
+    formula_variability = ~ 1,
+    sample = "ROI_id",
+    cell_group = "cell_group",
+    abundance = "count",
+    cores = 1,
+    verbose = FALSE,
+    max_sampling_iterations = 2000
+  ) |>
+  sccomp_test()
+
+fit
+```
+
+## Posterior predictive check
+
+```{r ppc, eval=run_vignette, fig.height=6, fig.width=50%}
+fit |>
+  sccomp_boxplot(
+    factor = "BiopsyPhase",
+    significance_statistic = "FDR",
+    remove_unwanted_effects = TRUE
+  )
+```
+
+## Contrasts: visit snapshot versus change from baseline
+
+In factorial designs, a visit-only contrast of responders versus residual
+disease keeps any difference that was already present at baseline. A
+difference-in-differences contrast asks whether the **change from baseline**
+differs by response. Pass contrast strings to `sccomp_test()`:
+
+```{r contrasts, eval=run_vignette}
+contrasts <- c(
+  # pCR versus RD at post-treatment in the C&I arm (keeps baseline differences)
+  marginal_CI_post = paste(
+    "`pCRpCR`",
+    "`ArmC&I:pCRpCR`",
+    "`BiopsyPhasePost-treatment:pCRpCR`",
+    "`ArmC&I:BiopsyPhasePost-treatment:pCRpCR`",
+    sep = " + "
+  ),
+  # Change from baseline of that pCR contrast in the C&I arm
+  did_CI_post = paste(
+    "`BiopsyPhasePost-treatment:pCRpCR`",
+    "`ArmC&I:BiopsyPhasePost-treatment:pCRpCR`",
+    sep = " + "
+  )
+)
+
+res <- sccomp_test(fit, contrasts = contrasts)
+
+res |>
+  filter(parameter %in% names(contrasts)) |>
+  select(cell_group, parameter, c_effect, c_FDR) |>
+  arrange(parameter, c_FDR)
+```
+
+## Population and per-patient predictions
+
+`sccomp_predict()` returns mean composition on the design grid. For
+population-level curves, build one row per factor combination and pick an
+arbitrary `PatientID` present in the fit (the random intercept then centres
+that prediction). For patient-specific curves, expand the observed
+patient × visit grid so each patient's intercept is used.
+
+```{r predict, eval=run_vignette}
+# Population grid: one row per arm × visit × response
+pop <- tidyr::expand_grid(
+  Arm = factor(c("C", "C&I"), levels = c("C", "C&I")),
+  BiopsyPhase = factor(c("Baseline", "Post-treatment"),
+                       levels = c("Baseline", "Post-treatment")),
+  pCR = factor(c("RD", "pCR"), levels = c("RD", "pCR"))
+) |>
+  mutate(
+    ROI_id = paste0("pred_", row_number()),
+    PatientID = "P1"
+  )
+
+pred_pop <- sccomp_predict(fit, new_data = pop)
+
+# Per-patient grid: uses each patient's random intercept
+pat <- long |>
+  distinct(PatientID, BiopsyPhase, Arm, pCR) |>
+  mutate(ROI_id = paste(PatientID, BiopsyPhase, sep = "_"))
+
+pred_pat <- sccomp_predict(fit, new_data = pat)
+
+pred_pat |>
+  filter(cell_group == "Myeloid") |>
+  ggplot(aes(BiopsyPhase, proportion_mean,
+             group = PatientID, colour = pCR)) +
+  geom_line(alpha = 0.7) +
+  geom_point() +
+  facet_wrap(~ Arm) +
+  labs(
+    title = "Per-patient predicted Myeloid proportion",
+    y = "Predicted proportion",
+    x = NULL
+  ) +
+  theme_bw()
+```
+
+Proportional fold change remains a descriptive summary; use `sccomp_test()` for
+significance.
+
+```{r fold-change, eval=run_vignette}
+fit |>
+  sccomp_proportional_fold_change(
+    formula_composition = ~ Arm * BiopsyPhase * pCR,
+    from = "C&I:Post-treatment:RD",
+    to = "C&I:Post-treatment:pCR"
+  ) |>
+  select(cell_group, statement)
+```
+
+# NeoTRIP case study
+
+The toy cohort above mirrors the NeoTRIP IMC analysis of Wang *et al.* (2023):
+ROI-level immune counts, nested in patients across baseline, on-treatment, and
+post-treatment biopsies, with treatment arm and pathological complete response
+as fixed effects.
+
+Full narrative, figures, and precomputed results:
+
+[Modelling cell-type proportions in repeated-measures designs with sccomp: a TMA case study](https://tidyomics.github.io/tidyomicsBlog/posts/2026-10-23-sccomp-neotrip-compositional-dynamics/)
+
+```{r session-info, eval=TRUE}
+sessionInfo()
+```
