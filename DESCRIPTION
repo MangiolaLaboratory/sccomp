@@ -1,8 +1,8 @@
 Package: sccomp
 Type: Package
 Title: Differential Composition and Variability Analysis for Single-Cell Data with Mixed-effects Modelling
-Version: 2.5.6
-Date: 2026-11-29
+Version: 2.5.7
+Date: 2026-12-10
 Authors@R: c(person("Stefano", "Mangiola", email = "stefano.mangiola@unimelb.edu.au", role = c("aut", "cre")), person("Alexandra J.", "Roth-Schulze", role = "aut"), person("Marie", "Trussart", role = "aut"), person("Enrique", "Zozaya-Valdés", role = "aut"), person("Mengyao", "Ma", role = "aut"), person("Zijie", "Gao", role = "aut"), person("Alan F.", "Rubin", role = "aut"), person("Terence P.", "Speed", role = "aut"), person("Heejung", "Shim", role = "aut"), person("Anthony T.", "Papenfuss", role = "aut"))
 Description: Comprehensive R package for differential composition and variability analysis (cell-type proportion analysis) in single-cell RNA sequencing, CyTOF, and microbiome data. Provides robust Bayesian modelling with outlier detection, mixed-effects modelling (e.g. random effects) for large cohorts, multiple random effects, and complex covariates. Features include probabilistic outlier identification, mixed-effect modelling for repeated-measurement and complex designs, differential variability testing, and comprehensive visualisation tools. Ideal for cancer research, immunology, developmental biology, and single-cell genomics.
 License: GPL-3
