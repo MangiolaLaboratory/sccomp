@@ -1,6 +1,11 @@
 \name{NEWS}
 \title{News for Package \pkg{sccomp}}
 
+\section{News in version 2.5.7}{
+\itemize{
+    \item Fixed Stan model compilation for \pkg{cmdstanr} \code{0.9.0.9000+} by compiling through \code{instantiate::stan_package_model(..., cpp_options = list(stan_threads = TRUE))} only. \code{load_model()} no longer calls \code{stan_package_compile(..., threads = ...)}, which forwarded the removed \code{threads} argument into \code{CmdStanModel$compile()}.
+}}
+
 \section{News in version 2.5.6}{
 \itemize{
     \item Fixed NA handling in design matrices used by \code{sccomp_predict()} and \code{sccomp_replicate()} when \code{accept_NA_as_average_effect = TRUE}. Missing values were previously detected by matching the substring \code{"NA"} in column names, which incorrectly dropped or zeroed real levels and covariates whose names contain \code{"NA"} (for example \code{protocol = "snRNA"} or a level \code{"NAIVE"}). Missing values are now coded with a non-colliding sentinel, so only true missing-value columns are averaged and removed.

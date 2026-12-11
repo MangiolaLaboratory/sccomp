@@ -180,31 +180,20 @@ get_model_from_data = function(file_compiled_model, model_code){
 #' Defaults to `sccomp_stan_models_cache_dir`.
 #' @param force A logical value. If `TRUE`, the model will be recompiled even if it exists in the cache.
 #' Defaults to `FALSE`.
-#' @param threads An integer specifying the number of threads to use for compilation.
-#' Defaults to `1`.
-#
+#' @param threads Deprecated and ignored. Kept for backwards compatibility;
+#' multi-threading is enabled at compile time via `cpp_options = list(stan_threads = TRUE)`.
+#'
 #' @return A compiled Stan model object from `cmdstanr`.
 #'
 #' @importFrom instantiate stan_package_model
-#' @importFrom instantiate stan_package_compile
 #'
 #' @noRd
 #'
 #' @examples
 #' \donttest{
-#'   model <- load_model("glm_multi_beta_binomial_", "~/cache", force = FALSE, threads = 1)
+#'   model <- load_model("glm_multi_beta_binomial", "~/cache", force = FALSE)
 #' }
 load_model <- function(name, cache_dir = sccomp_stan_models_cache_dir, force=FALSE, threads = 1) {
-
-
-  # tryCatch({
-  #   # Attempt to load a precompiled Stan model using the instantiate package
-  #   instantiate::stan_package_model(
-  #     name = name,
-  #     package = "sccomp"
-  #   )
-  # }, error = function(e) {
-  # Try to load the model from cache
 
   # Handle cache directory - always add version to ensure version isolation
   sccomp_version <- as.character(packageVersion("sccomp"))
@@ -213,9 +202,6 @@ load_model <- function(name, cache_dir = sccomp_stan_models_cache_dir, force=FAL
   # RDS compiled model
   cache_dir |> dir.create(showWarnings = FALSE, recursive = TRUE)
   cache_file <- file.path(cache_dir, paste0(name, ".rds"))
-
-  # .STAN raw model
-  stan_model_path <- system.file("stan", paste0(name, ".stan"), package = "sccomp")
 
   if (file.exists(cache_file) && !force) {
     mod <- readRDS(cache_file)
@@ -250,21 +236,16 @@ load_model <- function(name, cache_dir = sccomp_stan_models_cache_dir, force=FAL
     }
   }
 
-  # If loading the precompiled model fails, find the Stan model file within the package
+  # If loading the precompiled model fails, compile the Stan model from the package
   message("Precompiled model not found. Compiling the model...")
 
-  # Compile the Stan model using cmdstanr with threading support enabled
-  instantiate::stan_package_compile(
-    stan_model_path,
-    cpp_options = list(stan_threads = TRUE),
-    force_recompile = TRUE,
-    threads = threads,
-    dir = system.file("stan", package = "sccomp")
-  )
-  mod = instantiate::stan_package_model(
+  # Compile via stan_package_model() without passing `threads` (removed in cmdstanr 0.9.0.9000+
+  # and forwarded unconditionally by instantiate 0.2.3's stan_package_compile()).
+  mod <- stan_package_model(
     name = name,
     package = "sccomp",
     compile = TRUE,
+    force_recompile = TRUE,
     cpp_options = list(stan_threads = TRUE)
   ) |> suppressWarnings()
 
@@ -275,7 +256,6 @@ load_model <- function(name, cache_dir = sccomp_stan_models_cache_dir, force=FAL
   message("Model compiled and saved to cache successfully.")
 
   return(mod)
-  # })
 
 }
 
