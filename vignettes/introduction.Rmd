@@ -380,6 +380,8 @@ res |>
 
 `sccomp` supports multilevel modeling by allowing the inclusion of random effects in the compositional and variability formulas. This is particularly useful when your data has hierarchical or grouped structures, such as measurements nested within subjects, batches, or experimental units. By incorporating random effects, sccomp can account for variability at different levels of your data, improving model fit and inference accuracy.
 
+For a full walk-through of repeated ROI / biopsy designs (patient random intercept, contrasts, and population versus patient predictions), see the vignette *Mixed-effect models for repeated measurements*.
+
 ### Random Intercept Model
 
 In this example, we demonstrate how to fit a random intercept model using sccomp. We'll model the cell-type proportions with both fixed effects (e.g., treatment) and random effects (e.g., subject-specific variability).
