@@ -262,7 +262,6 @@ runs:
       run: |
         options(crayon.enabled = TRUE)
         install.packages('remotes')
-        remotes::install_github("r-lib/remotes")
         saveRDS(remotes::dev_package_deps(dependencies = TRUE), ".github/depends.Rds", version = 2)
       shell: Rscript {0}
 
@@ -495,9 +494,16 @@ runs:
         CODECOV_TOKEN: ${{ inputs.CODECOV_TOKEN }}
         GITHUB_TOKEN: ${{ inputs.GITHUB_TOKEN }}
       run: |
-        ## NOTE: codecov() uses CODECOV_TOKEN env var if specified.
-        ## (recommended)
-        covr::codecov()
+        ## Calculate coverage first so results are always printed in the CI log.
+        ## Upload to Codecov only when CODECOV_TOKEN is available.
+        coverage <- covr::package_coverage()
+        print(coverage)
+        token <- Sys.getenv("CODECOV_TOKEN", unset = "")
+        if (nzchar(trimws(token))) {
+          covr::codecov(coverage = coverage)
+        } else {
+          message("CODECOV_TOKEN is empty; skipping Codecov upload. Coverage was calculated and printed above.")
+        }
       shell: Rscript {0}
 
     - name: 🧹 Lint package (lintr)
