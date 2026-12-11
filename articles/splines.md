@@ -159,7 +159,7 @@ pred <- fit |>
   sccomp_predict(new_data = grid, number_of_draws = 200)
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.934 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 1.254 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 
 head(pred)
@@ -250,7 +250,7 @@ fit |>
 #> Loading model from cache...
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.07 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.085 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 #> # A tibble: 36 × 7
 #>    cell_group from  to    c_effect c_lower c_upper    c_FDR
@@ -291,7 +291,7 @@ fit |>
 #> Loading model from cache...
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.819 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 1.111 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 #> # A tibble: 36 × 7
 #>    cell_group from   to     c_effect c_lower c_upper    c_FDR
@@ -340,7 +340,7 @@ pred_k3 <- fit_k3 |>
   sccomp_predict(new_data = grid, number_of_draws = 200)
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.932 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 1.265 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 ```
 
@@ -501,7 +501,7 @@ pred_fs <- fit_fs |>
   sccomp_predict(new_data = grid_fs, number_of_draws = 200)
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 1.417 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 1.879 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 
 head(pred_fs)
@@ -638,7 +638,7 @@ would be misleading.
     #> [51] callr_3.8.0                 IRanges_2.48.0             
     #> [53] hms_1.1.4                   patchwork_1.3.2            
     #> [55] S4Vectors_0.52.1            ggrepel_0.9.8              
-    #> [57] systemfonts_1.3.5           jquerylib_0.1.4            
+    #> [57] systemfonts_1.3.6           jquerylib_0.1.4            
     #> [59] glue_1.8.1                  ggside_0.4.1               
     #> [61] pkgdown_2.2.1               ps_1.9.3                   
     #> [63] distributional_0.9.0        stringi_1.8.9              

@@ -360,7 +360,7 @@ differ?".
 #> Path [50] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
 #>              80      -4.787e+05      4.394e-03   1.635e-01    6.904e-01  6.904e-01      5479 -3.875e+03 -3.979e+03                   
 #> Path [50] :Best Iter: [74] ELBO (-3875.181771) evaluations: (5479) 
-#> Finished in  22.8 seconds.
+#> Finished in  27.8 seconds.
 #> sccomp says: to do hypothesis testing run `sccomp_test()`,
 #>   the `test_composition_above_CLR_fold_change` = 0.1 equates to a change of ~10%, and
 #>   0.7 equates to ~100% increase, if the baseline is ~0.1 proportion.
@@ -369,7 +369,7 @@ differ?".
 #> Loading model from cache...
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.064 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.08 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 #> # A tibble: 36 × 12
 #>    cell_group smooth  from  to    c_lower c_effect c_upper  c_pH0   c_FDR c_rhat

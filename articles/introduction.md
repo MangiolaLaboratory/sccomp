@@ -328,12 +328,12 @@ sccomp_result =
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 1.597 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 2.141 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 1.56 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 2.134 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
 ### Visualization and Summary Plots
@@ -358,7 +358,7 @@ sccomp_result |>
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 0.078 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 0.106 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## Warning in stat_summary(aes(!!as.symbol(factor_of_interest),
@@ -379,17 +379,17 @@ sccomp_result |>
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 0.385 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 0.524 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 0.385 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 0.523 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 0.078 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 0.105 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## Warning in stat_summary(aes(!!as.symbol(factor_of_interest),
@@ -420,7 +420,7 @@ sccomp_result |>
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 0.077 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 0.104 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## Warning in stat_summary(aes(!!as.symbol(factor_of_interest),
@@ -445,7 +445,7 @@ sccomp_result |>
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 0.085 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 0.104 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## Warning in stat_summary(aes(!!as.symbol(factor_of_interest),
@@ -606,7 +606,7 @@ res |>
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 0.69 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 0.901 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## Warning: `position_jitterdodge()` requires non-overlapping x intervals.
@@ -892,7 +892,7 @@ res |>
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 0.068 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 0.083 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## # A tibble: 30 × 2
@@ -1081,7 +1081,7 @@ plots = res |> sccomp_test() |> plot()
 
     ## Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
     ## 
-    ## Chain 1  Elapsed Time: 0.068 seconds (Generated Quantities) 
+    ## Chain 1  Elapsed Time: 0.09 seconds (Generated Quantities) 
     ## Chain 1 finished in 0.0 seconds.
 
     ## Warning in stat_summary(aes(!!as.symbol(factor_of_interest),
@@ -1221,7 +1221,7 @@ sessionInfo()
     ##  [1] rlang_1.3.0                 magrittr_2.0.5             
     ##  [3] otel_0.3.0                  matrixStats_1.5.0          
     ##  [5] compiler_4.6.2              mgcv_1.9-4                 
-    ##  [7] reshape2_1.4.5              systemfonts_1.3.5          
+    ##  [7] reshape2_1.4.5              systemfonts_1.3.6          
     ##  [9] callr_3.8.0                 vctrs_0.7.4                
     ## [11] stringr_1.6.0               pkgconfig_2.0.3            
     ## [13] crayon_1.5.3                fastmap_1.2.0              

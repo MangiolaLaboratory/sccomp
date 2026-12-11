@@ -314,7 +314,7 @@ print("cmdstanr is needed to run this example.")
 #> Path [50] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
 #>              76      -4.787e+05      1.124e-02   1.818e-01    1.000e+00  1.000e+00      5119 -3.701e+03 -3.703e+03                   
 #> Path [50] :Best Iter: [75] ELBO (-3701.065805) evaluations: (5119) 
-#> Finished in  11.4 seconds.
+#> Finished in  14.1 seconds.
 #> sccomp says: to do hypothesis testing run `sccomp_test()`,
 #>   the `test_composition_above_CLR_fold_change` = 0.1 equates to a change of ~10%, and
 #>   0.7 equates to ~100% increase, if the baseline is ~0.1 proportion.
@@ -327,7 +327,7 @@ print("cmdstanr is needed to run this example.")
 #> Model compiled and saved to cache successfully.
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.078 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.104 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 #> Joining with `by = join_by(cell_group, sample)`
 #> Joining with `by = join_by(cell_group, type)`
