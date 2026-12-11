@@ -360,7 +360,7 @@ differ?".
 #> Path [50] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
 #>              80      -4.787e+05      4.394e-03   1.635e-01    6.904e-01  6.904e-01      5479 -3.875e+03 -3.979e+03                   
 #> Path [50] :Best Iter: [74] ELBO (-3875.181771) evaluations: (5479) 
-#> Finished in  23.1 seconds.
+#> Finished in  22.8 seconds.
 #> sccomp says: to do hypothesis testing run `sccomp_test()`,
 #>   the `test_composition_above_CLR_fold_change` = 0.1 equates to a change of ~10%, and
 #>   0.7 equates to ~100% increase, if the baseline is ~0.1 proportion.

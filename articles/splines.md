@@ -159,7 +159,7 @@ pred <- fit |>
   sccomp_predict(new_data = grid, number_of_draws = 200)
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.94 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.934 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 
 head(pred)
@@ -250,7 +250,7 @@ fit |>
 #> Loading model from cache...
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.068 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.07 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 #> # A tibble: 36 × 7
 #>    cell_group from  to    c_effect c_lower c_upper    c_FDR
@@ -291,7 +291,7 @@ fit |>
 #> Loading model from cache...
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.811 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.819 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 #> # A tibble: 36 × 7
 #>    cell_group from   to     c_effect c_lower c_upper    c_FDR
@@ -340,7 +340,7 @@ pred_k3 <- fit_k3 |>
   sccomp_predict(new_data = grid, number_of_draws = 200)
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 0.928 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 0.932 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 ```
 
@@ -501,7 +501,7 @@ pred_fs <- fit_fs |>
   sccomp_predict(new_data = grid_fs, number_of_draws = 200)
 #> Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...
 #> 
-#> Chain 1  Elapsed Time: 1.408 seconds (Generated Quantities) 
+#> Chain 1  Elapsed Time: 1.417 seconds (Generated Quantities) 
 #> Chain 1 finished in 0.0 seconds.
 
 head(pred_fs)
@@ -606,12 +606,12 @@ would be misleading.
     #> [1] stats     graphics  grDevices utils     datasets  methods   base     
     #> 
     #> other attached packages:
-    #> [1] sccomp_2.5.6      instantiate_0.2.4 ggplot2_4.0.4     tidyr_1.3.2      
+    #> [1] sccomp_2.5.7      instantiate_0.2.4 ggplot2_4.0.5     tidyr_1.3.2      
     #> [5] dplyr_1.2.1      
     #> 
     #> loaded via a namespace (and not attached):
     #>  [1] tidyselect_1.2.1            farver_2.1.2               
-    #>  [3] S7_1.0.0                    fastmap_1.2.0              
+    #>  [3] S7_1.0.1                    fastmap_1.2.0              
     #>  [5] SingleCellExperiment_1.36.0 tensorA_0.36.2.1           
     #>  [7] digest_0.6.39               lifecycle_1.0.5            
     #>  [9] processx_3.10.0             magrittr_2.0.5             
@@ -624,21 +624,21 @@ would be misleading.
     #> [23] DelayedArray_0.40.0         RColorBrewer_1.1-3         
     #> [25] cmdstanr_0.9.0              abind_1.4-8                
     #> [27] withr_3.0.3                 purrr_1.2.2                
-    #> [29] BiocGenerics_0.60.0         desc_1.4.3                 
+    #> [29] BiocGenerics_0.60.1         desc_1.4.3                 
     #> [31] grid_4.6.2                  stats4_4.6.2               
     #> [33] scales_1.4.0                SummarizedExperiment_1.44.0
     #> [35] cli_3.6.6                   rmarkdown_2.32             
-    #> [37] crayon_1.5.3                ragg_1.5.2                 
+    #> [37] crayon_1.5.3                ragg_1.6.0                 
     #> [39] generics_0.1.4              otel_0.3.0                 
     #> [41] tzdb_0.5.0                  cachem_1.1.0               
     #> [43] stringr_1.6.0               splines_4.6.2              
     #> [45] parallel_4.6.2              XVector_0.54.0             
-    #> [47] matrixStats_1.5.0           vctrs_0.7.3                
+    #> [47] matrixStats_1.5.0           vctrs_0.7.4                
     #> [49] Matrix_1.7-6                jsonlite_2.0.0             
     #> [51] callr_3.8.0                 IRanges_2.48.0             
     #> [53] hms_1.1.4                   patchwork_1.3.2            
-    #> [55] S4Vectors_0.52.0            ggrepel_0.9.8              
-    #> [57] systemfonts_1.3.4           jquerylib_0.1.4            
+    #> [55] S4Vectors_0.52.1            ggrepel_0.9.8              
+    #> [57] systemfonts_1.3.5           jquerylib_0.1.4            
     #> [59] glue_1.8.1                  ggside_0.4.1               
     #> [61] pkgdown_2.2.1               ps_1.9.3                   
     #> [63] distributional_0.9.0        stringi_1.8.9              
@@ -646,11 +646,11 @@ would be misleading.
     #> [67] tibble_3.3.1                pillar_1.11.1              
     #> [69] htmltools_0.5.9             Seqinfo_1.4.0              
     #> [71] R6_2.6.1                    textshaping_1.1.0          
-    #> [73] evaluate_1.0.5              Biobase_2.74.0             
+    #> [73] evaluate_1.0.5              Biobase_2.74.1             
     #> [75] lattice_0.23-1              readr_2.2.0                
     #> [77] backports_1.5.1             bslib_0.12.0               
     #> [79] Rcpp_1.1.2                  nlme_3.1-171               
-    #> [81] SparseArray_1.13.5          checkmate_2.3.4            
+    #> [81] SparseArray_1.14.0          checkmate_2.3.4            
     #> [83] mgcv_1.9-4                  xfun_0.63                  
     #> [85] fs_2.1.0                    MatrixGenerics_1.26.0      
     #> [87] forcats_1.0.1               prettydoc_0.4.1            

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">sccomp</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.5.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.5.7</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +59,7 @@
                         <h4 data-toc-skip class="author">Stefano
 Mangiola</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-11</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/MangiolaLaboratory/sccomp/blob/master/vignettes/splines.Rmd" class="external-link"><code>vignettes/splines.Rmd</code></a></small>
       <div class="d-none name"><code>splines.Rmd</code></div>
@@ -244,7 +244,7 @@ covariates the formula needs — here, <code>type</code>):</p>
 <span>  <span class="fu"><a href="../reference/sccomp_predict.html">sccomp_predict</a></span><span class="op">(</span>new_data <span class="op">=</span> <span class="va">grid</span>, number_of_draws <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Chain 1  Elapsed Time: 0.94 seconds (Generated Quantities) </span></span>
+<span><span class="co">#&gt; Chain 1  Elapsed Time: 0.934 seconds (Generated Quantities) </span></span>
 <span><span class="co">#&gt; Chain 1 finished in 0.0 seconds.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">pred</span><span class="op">)</span></span>
@@ -323,7 +323,7 @@ contrast, so the test isolates the pseudotime effect.</p>
 <span><span class="co">#&gt; Loading model from cache...</span></span>
 <span><span class="co">#&gt; Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Chain 1  Elapsed Time: 0.068 seconds (Generated Quantities) </span></span>
+<span><span class="co">#&gt; Chain 1  Elapsed Time: 0.07 seconds (Generated Quantities) </span></span>
 <span><span class="co">#&gt; Chain 1 finished in 0.0 seconds.</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 36 × 7</span></span></span>
 <span><span class="co">#&gt;    cell_group from  to    c_effect c_lower c_upper    c_FDR</span></span>
@@ -361,7 +361,7 @@ over two <strong>intervals</strong> instead (each sampled at
 <span><span class="co">#&gt; Loading model from cache...</span></span>
 <span><span class="co">#&gt; Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Chain 1  Elapsed Time: 0.811 seconds (Generated Quantities) </span></span>
+<span><span class="co">#&gt; Chain 1  Elapsed Time: 0.819 seconds (Generated Quantities) </span></span>
 <span><span class="co">#&gt; Chain 1 finished in 0.0 seconds.</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 36 × 7</span></span></span>
 <span><span class="co">#&gt;    cell_group from   to     c_effect c_lower c_upper    c_FDR</span></span>
@@ -406,7 +406,7 @@ column.</p>
 <span>  <span class="fu"><a href="../reference/sccomp_predict.html">sccomp_predict</a></span><span class="op">(</span>new_data <span class="op">=</span> <span class="va">grid</span>, number_of_draws <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Chain 1  Elapsed Time: 0.928 seconds (Generated Quantities) </span></span>
+<span><span class="co">#&gt; Chain 1  Elapsed Time: 0.932 seconds (Generated Quantities) </span></span>
 <span><span class="co">#&gt; Chain 1 finished in 0.0 seconds.</span></span></code></pre></div>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pred_k3</span> <span class="op">|&gt;</span></span>
@@ -551,7 +551,7 @@ deviation blocks.</p>
 <span>  <span class="fu"><a href="../reference/sccomp_predict.html">sccomp_predict</a></span><span class="op">(</span>new_data <span class="op">=</span> <span class="va">grid_fs</span>, number_of_draws <span class="op">=</span> <span class="fl">200</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Running standalone generated quantities after 1 MCMC chain, with 1 thread(s) per chain...</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Chain 1  Elapsed Time: 1.408 seconds (Generated Quantities) </span></span>
+<span><span class="co">#&gt; Chain 1  Elapsed Time: 1.417 seconds (Generated Quantities) </span></span>
 <span><span class="co">#&gt; Chain 1 finished in 0.0 seconds.</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">pred_fs</span><span class="op">)</span></span>
@@ -652,12 +652,12 @@ effects.</p>
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] sccomp_2.5.6      instantiate_0.2.4 ggplot2_4.0.4     tidyr_1.3.2      </span></span>
+<span><span class="co">#&gt; [1] sccomp_2.5.7      instantiate_0.2.4 ggplot2_4.0.5     tidyr_1.3.2      </span></span>
 <span><span class="co">#&gt; [5] dplyr_1.2.1      </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span><span class="co">#&gt;  [1] tidyselect_1.2.1            farver_2.1.2               </span></span>
-<span><span class="co">#&gt;  [3] S7_1.0.0                    fastmap_1.2.0              </span></span>
+<span><span class="co">#&gt;  [3] S7_1.0.1                    fastmap_1.2.0              </span></span>
 <span><span class="co">#&gt;  [5] SingleCellExperiment_1.36.0 tensorA_0.36.2.1           </span></span>
 <span><span class="co">#&gt;  [7] digest_0.6.39               lifecycle_1.0.5            </span></span>
 <span><span class="co">#&gt;  [9] processx_3.10.0             magrittr_2.0.5             </span></span>
@@ -670,21 +670,21 @@ effects.</p>
 <span><span class="co">#&gt; [23] DelayedArray_0.40.0         RColorBrewer_1.1-3         </span></span>
 <span><span class="co">#&gt; [25] cmdstanr_0.9.0              abind_1.4-8                </span></span>
 <span><span class="co">#&gt; [27] withr_3.0.3                 purrr_1.2.2                </span></span>
-<span><span class="co">#&gt; [29] BiocGenerics_0.60.0         desc_1.4.3                 </span></span>
+<span><span class="co">#&gt; [29] BiocGenerics_0.60.1         desc_1.4.3                 </span></span>
 <span><span class="co">#&gt; [31] grid_4.6.2                  stats4_4.6.2               </span></span>
 <span><span class="co">#&gt; [33] scales_1.4.0                SummarizedExperiment_1.44.0</span></span>
 <span><span class="co">#&gt; [35] cli_3.6.6                   rmarkdown_2.32             </span></span>
-<span><span class="co">#&gt; [37] crayon_1.5.3                ragg_1.5.2                 </span></span>
+<span><span class="co">#&gt; [37] crayon_1.5.3                ragg_1.6.0                 </span></span>
 <span><span class="co">#&gt; [39] generics_0.1.4              otel_0.3.0                 </span></span>
 <span><span class="co">#&gt; [41] tzdb_0.5.0                  cachem_1.1.0               </span></span>
 <span><span class="co">#&gt; [43] stringr_1.6.0               splines_4.6.2              </span></span>
 <span><span class="co">#&gt; [45] parallel_4.6.2              XVector_0.54.0             </span></span>
-<span><span class="co">#&gt; [47] matrixStats_1.5.0           vctrs_0.7.3                </span></span>
+<span><span class="co">#&gt; [47] matrixStats_1.5.0           vctrs_0.7.4                </span></span>
 <span><span class="co">#&gt; [49] Matrix_1.7-6                jsonlite_2.0.0             </span></span>
 <span><span class="co">#&gt; [51] callr_3.8.0                 IRanges_2.48.0             </span></span>
 <span><span class="co">#&gt; [53] hms_1.1.4                   patchwork_1.3.2            </span></span>
-<span><span class="co">#&gt; [55] S4Vectors_0.52.0            ggrepel_0.9.8              </span></span>
-<span><span class="co">#&gt; [57] systemfonts_1.3.4           jquerylib_0.1.4            </span></span>
+<span><span class="co">#&gt; [55] S4Vectors_0.52.1            ggrepel_0.9.8              </span></span>
+<span><span class="co">#&gt; [57] systemfonts_1.3.5           jquerylib_0.1.4            </span></span>
 <span><span class="co">#&gt; [59] glue_1.8.1                  ggside_0.4.1               </span></span>
 <span><span class="co">#&gt; [61] pkgdown_2.2.1               ps_1.9.3                   </span></span>
 <span><span class="co">#&gt; [63] distributional_0.9.0        stringi_1.8.9              </span></span>
@@ -692,11 +692,11 @@ effects.</p>
 <span><span class="co">#&gt; [67] tibble_3.3.1                pillar_1.11.1              </span></span>
 <span><span class="co">#&gt; [69] htmltools_0.5.9             Seqinfo_1.4.0              </span></span>
 <span><span class="co">#&gt; [71] R6_2.6.1                    textshaping_1.1.0          </span></span>
-<span><span class="co">#&gt; [73] evaluate_1.0.5              Biobase_2.74.0             </span></span>
+<span><span class="co">#&gt; [73] evaluate_1.0.5              Biobase_2.74.1             </span></span>
 <span><span class="co">#&gt; [75] lattice_0.23-1              readr_2.2.0                </span></span>
 <span><span class="co">#&gt; [77] backports_1.5.1             bslib_0.12.0               </span></span>
 <span><span class="co">#&gt; [79] Rcpp_1.1.2                  nlme_3.1-171               </span></span>
-<span><span class="co">#&gt; [81] SparseArray_1.13.5          checkmate_2.3.4            </span></span>
+<span><span class="co">#&gt; [81] SparseArray_1.14.0          checkmate_2.3.4            </span></span>
 <span><span class="co">#&gt; [83] mgcv_1.9-4                  xfun_0.63                  </span></span>
 <span><span class="co">#&gt; [85] fs_2.1.0                    MatrixGenerics_1.26.0      </span></span>
 <span><span class="co">#&gt; [87] forcats_1.0.1               prettydoc_0.4.1            </span></span>

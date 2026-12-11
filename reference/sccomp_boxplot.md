@@ -315,7 +315,7 @@ if (instantiate::stan_cmdstan_exists()) {
 #> Path [50] : Iter      log prob        ||dx||      ||grad||     alpha      alpha0      # evals       ELBO    Best ELBO        Notes  
 #>              64      -4.787e+05      2.111e-02   3.473e-01    9.444e-01  9.444e-01      3869 -3.698e+03 -3.710e+03                   
 #> Path [50] :Best Iter: [63] ELBO (-3697.955384) evaluations: (3869) 
-#> Finished in  11.3 seconds.
+#> Finished in  11.2 seconds.
 #> sccomp says: to do hypothesis testing run `sccomp_test()`,
 #>   the `test_composition_above_CLR_fold_change` = 0.1 equates to a change of ~10%, and
 #>   0.7 equates to ~100% increase, if the baseline is ~0.1 proportion.
