@@ -195,40 +195,42 @@ sccomp_remove_outliers.sccomp_tbl = function(.estimate,
     attr(.estimate , "fit")$draws(format = "matrix"),
     
     # This is for the new data generation with selected factors to do adjustment
-    data = 
-      data_for_model |> 
-      c(
-        list(
-          # Add subset of coefficients
-          X_original = data_for_model$X,
-          N_original = data_for_model$N,
-          length_X_which = ncol(data_for_model$X),
-          length_XA_which = ncol(data_for_model$XA),
-          X_which = seq_len(ncol(data_for_model$X)) |> as.array(),
-          XA_which = seq_len(ncol(data_for_model$Xa)) |> as.array(),
-          
-          # Per-slot random-effect pass-throughs (the outlier model uses the
-          # same design, so X_random_effect_which_k is just an identity over
-          # the slot's columns; unseen matrices are empty).
-          ncol_X_random_eff_new        = data_for_model$ncol_X_random_eff,
-          length_X_random_effect_which = data_for_model$ncol_X_random_eff,
-          ncol_X_random_eff_unseen     = rep(0L, N_RE_SLOTS),
-          
-          create_intercept = FALSE
-        ),
-        # Identity which-indices per slot, generated programmatically
-        setNames(
-          lapply(seq_len(N_RE_SLOTS), function(k)
-            seq_len(data_for_model$ncol_X_random_eff[k]) |> as.array()),
-          paste0("X_random_effect_which_", seq_len(N_RE_SLOTS))
-        ),
-        # Empty unseen design matrices per slot
-        setNames(
-          replicate(N_RE_SLOTS, matrix(0, nrow = nrow(data_for_model$X), ncol = 0),
-                    simplify = FALSE),
-          paste0("X_random_effect_", seq_len(N_RE_SLOTS), "_unseen")
+    data = {
+      gq_data <- data_for_model |>
+        c(
+          list(
+            # Add subset of coefficients
+            X_original = data_for_model$X,
+            N_original = data_for_model$N,
+            length_X_which = ncol(data_for_model$X),
+            length_XA_which = ncol(data_for_model$XA),
+            X_which = seq_len(ncol(data_for_model$X)) |> as.array(),
+            XA_which = seq_len(ncol(data_for_model$Xa)) |> as.array(),
+
+            # Per-slot random-effect pass-throughs (the outlier model uses the
+            # same design, so X_random_effect_which_k is just an identity over
+            # the slot's columns; unseen matrices are empty).
+            ncol_X_random_eff_new        = data_for_model$ncol_X_random_eff,
+            length_X_random_effect_which = data_for_model$ncol_X_random_eff,
+            ncol_X_random_eff_unseen     = rep(0L, N_RE_SLOTS),
+
+            create_intercept = FALSE
+          ),
+          # Identity which-indices per slot, generated programmatically
+          setNames(
+            lapply(seq_len(N_RE_SLOTS), function(k)
+              seq_len(data_for_model$ncol_X_random_eff[k]) |> as.array()),
+            paste0("X_random_effect_which_", seq_len(N_RE_SLOTS))
+          ),
+          # Empty unseen design matrices per slot
+          setNames(
+            replicate(N_RE_SLOTS, matrix(0, nrow = nrow(data_for_model$X), ncol = 0),
+                      simplify = FALSE),
+            paste0("X_random_effect_", seq_len(N_RE_SLOTS), "_unseen")
+          )
         )
-      ),
+      gq_data[names(mod_rng$variables()$data)]
+    },
     
     parallel_chains = ifelse(
       inference_method %in% c("variational", "pathfinder") | 
@@ -352,34 +354,37 @@ sccomp_remove_outliers.sccomp_tbl = function(.estimate,
     fit2$draws(format = "matrix"),
     
     # This is for the new data generation with selected factors to do adjustment
-    data = data_for_model |> c(
-      list(
-        # Add subset of coefficients
-        X_original = data_for_model$X,
-        N_original = data_for_model$N,
-        length_X_which = ncol(data_for_model$X),
-        length_XA_which = ncol(data_for_model$XA),
-        X_which = seq_len(ncol(data_for_model$X)) |> as.array(),
-        XA_which = seq_len(ncol(data_for_model$Xa)) |> as.array(),
-        
-        # Per-slot random-effect pass-throughs (see notes in the first call site)
-        ncol_X_random_eff_new        = data_for_model$ncol_X_random_eff,
-        length_X_random_effect_which = data_for_model$ncol_X_random_eff,
-        ncol_X_random_eff_unseen     = rep(0L, N_RE_SLOTS),
-        
-        create_intercept = FALSE
-      ),
-      setNames(
-        lapply(seq_len(N_RE_SLOTS), function(k)
-          seq_len(data_for_model$ncol_X_random_eff[k]) |> as.array()),
-        paste0("X_random_effect_which_", seq_len(N_RE_SLOTS))
-      ),
-      setNames(
-        replicate(N_RE_SLOTS, matrix(0, nrow = nrow(data_for_model$X), ncol = 0),
-                  simplify = FALSE),
-        paste0("X_random_effect_", seq_len(N_RE_SLOTS), "_unseen")
+    data = {
+      gq_data <- data_for_model |> c(
+        list(
+          # Add subset of coefficients
+          X_original = data_for_model$X,
+          N_original = data_for_model$N,
+          length_X_which = ncol(data_for_model$X),
+          length_XA_which = ncol(data_for_model$XA),
+          X_which = seq_len(ncol(data_for_model$X)) |> as.array(),
+          XA_which = seq_len(ncol(data_for_model$Xa)) |> as.array(),
+
+          # Per-slot random-effect pass-throughs (see notes in the first call site)
+          ncol_X_random_eff_new        = data_for_model$ncol_X_random_eff,
+          length_X_random_effect_which = data_for_model$ncol_X_random_eff,
+          ncol_X_random_eff_unseen     = rep(0L, N_RE_SLOTS),
+
+          create_intercept = FALSE
+        ),
+        setNames(
+          lapply(seq_len(N_RE_SLOTS), function(k)
+            seq_len(data_for_model$ncol_X_random_eff[k]) |> as.array()),
+          paste0("X_random_effect_which_", seq_len(N_RE_SLOTS))
+        ),
+        setNames(
+          replicate(N_RE_SLOTS, matrix(0, nrow = nrow(data_for_model$X), ncol = 0),
+                    simplify = FALSE),
+          paste0("X_random_effect_", seq_len(N_RE_SLOTS), "_unseen")
+        )
       )
-    ),
+      gq_data[names(mod_rng$variables()$data)]
+    },
     
     parallel_chains = ifelse(inference_method %in% c("variational", "pathfinder"), 1, fit2$num_chains()), 
     threads_per_chain = cores,

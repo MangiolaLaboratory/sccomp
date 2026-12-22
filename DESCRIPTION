@@ -50,6 +50,7 @@ Suggests:
     tidyseurat,
     tidySingleCellExperiment,
     bayesplot,
+    cmdstanr,
     remotes
 Additional_repositories:
     https://stan-dev.r-universe.dev/

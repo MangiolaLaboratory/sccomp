@@ -107,7 +107,7 @@ fit_model = function(
 
  # tryCatch({
     mod$sample(
-        data = data_for_model ,
+        data = data_for_model[names(mod$variables()$data)],
         chains = chains,
         parallel_chains = chains,
         threads_per_chain = ceiling(cores/chains),
@@ -388,7 +388,7 @@ vb_iterative = function(model,
         my_res = model |>
           sample_safe(
             pathfinder_fx,
-            data = data,
+            data = data[names(model$variables()$data)],
             tol_rel_obj = tol_rel_obj,
             output_dir = output_dir,
             seed = seed+i,
@@ -408,7 +408,7 @@ vb_iterative = function(model,
         my_res = model |>
           sample_safe(
             variational_fx,
-            data = data,
+            data = data[names(model$variables()$data)],
             # cmdstanr 1.0.0 renamed output_samples -> draws
             draws = output_samples,
             iter = iter,

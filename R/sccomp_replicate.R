@@ -624,7 +624,7 @@ replicate_data = function(.data,
   mod_rng |> sample_safe(
     generate_quantities_fx,
     draws_matrix,
-    data = model_input,
+    data = model_input[names(mod_rng$variables()$data)],
     seed = mcmc_seed, 
     threads_per_chain = 1
   )
