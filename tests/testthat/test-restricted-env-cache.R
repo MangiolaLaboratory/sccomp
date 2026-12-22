@@ -73,7 +73,8 @@ test_that("cache_stan_model argument: works for sccomp_estimate, sccomp_remove_o
   custom_cache <- file.path(tempdir(), "sccomp_test_cache_explicit")
   dir.create(custom_cache, showWarnings = FALSE, recursive = TRUE)
 
-  # Pass cache_stan_model explicitly to each function (isolate output dir per test)
+  # Pass cache_stan_model explicitly. This isolates the RDS cache directory.
+  # The compiled executable still lives beside the installed Stan file.
   output_dir <- file.path(tempdir(), "sccomp_draws_explicit")
   result <- expect_no_error({
     counts_obj |>

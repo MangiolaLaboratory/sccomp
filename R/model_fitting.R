@@ -211,20 +211,23 @@ load_model <- function(name, cache_dir = sccomp_stan_models_cache_dir, force=FAL
     # lives in the package's own `inst/stan`, which a reinstall replaces. The
     # cache directory is keyed by package version, so a dev build installed
     # without a version bump leaves an entry whose binary is gone. Returning it
-    # would look like a cache hit and then fail at first use: cmdstanr reports
-    # "Model not compiled", and the recompile cannot recover because
-    # CmdStanModel$compile() drops include_paths on a recompile, so
-    # `#include common_functions.stan` cannot be resolved and stanc exits with
-    # the opaque "System command 'stanc' failed". Treat a missing binary as a
-    # cache miss and take the full compile path below, which sets include paths.
-    if (exists_and_set(stan_file) && exists_and_set(exe_file)) {
+    # would look like a cache hit and then fail at first use. cmdstanr 1.0 also
+    # rejects a cached model when the shared executable was rewritten after that
+    # object was created ("the executable is out of date"). `$is_current()` is
+    # the 1.0 check for that case; cmdstanr 0.9 has no such method, so a missing
+    # method falls back to the path check. Treat a missing or stale binary as a
+    # cache miss and take the compile path below, which sets include paths.
+    if (exists_and_set(stan_file) && exists_and_set(exe_file) &&
+        cached_cmdstan_model_is_current(mod)) {
       message("Loading model from cache...")
       return(mod)
     } else {
       if (!exists_and_set(stan_file))
         message("Cached model missing source Stan file. Recompiling...")
-      else
+      else if (!exists_and_set(exe_file))
         message("Cached model missing its compiled executable. Recompiling...")
+      else
+        message("Cached model executable is out of date. Reloading...")
 
       # Drop this entry only. clear_stan_model_cache() removes the whole
       # version directory, which both throws away the other models' caches and
@@ -242,9 +245,13 @@ load_model <- function(name, cache_dir = sccomp_stan_models_cache_dir, force=FAL
   # cmdstan_model(), which fails on cmdstanr 1.0.0 (compile= removed; both
   # file args rejected). Do not pass threads= (removed in cmdstanr 0.9.0.9000+).
   stan_file <- find_sccomp_stan_file(name)
+  # force = TRUE skips the RDS cache and rebuilds the executable. Otherwise
+  # let cmdstanr reuse an executable that is already current. force_recompile
+  # is accepted by cmdstanr 0.9 through cmdstan_model()'s `...` and by 1.0 as
+  # a named argument. Do not pass compile=.
   mod <- cmdstanr::cmdstan_model(
     stan_file = stan_file,
-    force_recompile = TRUE,
+    force_recompile = isTRUE(force),
     cpp_options = list(stan_threads = TRUE),
     include_paths = dirname(stan_file)
   ) |> suppressWarnings()
@@ -257,6 +264,17 @@ load_model <- function(name, cache_dir = sccomp_stan_models_cache_dir, force=FAL
 
   return(mod)
 
+}
+
+# cmdstanr 1.0 exposes CmdStanModel$is_current(). cmdstanr 0.9 does not, and a
+# deserialized or mocked model may lack the method. Absence means the caller
+# should keep the path-exists check rather than call a missing method.
+cached_cmdstan_model_is_current <- function(mod) {
+  is_current_method <- tryCatch(mod$is_current, error = function(e) NULL)
+  if (!is.function(is_current_method)) {
+    return(TRUE)
+  }
+  isTRUE(tryCatch(is_current_method(), error = function(e) FALSE))
 }
 
 #' Locate a packaged Stan model source file
@@ -483,13 +501,17 @@ sample_safe <- function(model, fx, ...) {
       return(result)
     },
     error = function(e) {
-      # Check if the error message is "model not compiled"
-      if (grepl("Model not compiled", e$message)) {
-        message("Model not compiled. Compiling.")
+      # cmdstanr 0.9 reports a missing executable as "Model not compiled".
+      # cmdstanr 1.0 reports a rewritten executable as "The executable is out
+      # of date". Recreate the model in both cases, then retry.
+      if (cmdstan_model_needs_rebuild(e$message)) {
+        message("Stan model executable is missing or out of date. Reloading.")
 
         # cmdstanr 1.0.0 removed the compile method on CmdStanModel; recreate
         # via cmdstan_model() instead. include_paths must be explicit so
         # `#include common_functions.stan` resolves (it sits beside the .stan).
+        # force_recompile = FALSE lets cmdstanr reuse an executable that is
+        # already current, including one rewritten by a later compile.
         stan_file <- tryCatch(model$stan_file(), error = function(err) NULL)
         if (is.null(stan_file) || !nzchar(stan_file) || !file.exists(stan_file)) {
           stop(e)
@@ -498,7 +520,7 @@ sample_safe <- function(model, fx, ...) {
 
         model <- cmdstanr::cmdstan_model(
           stan_file = stan_file,
-          force_recompile = TRUE,
+          force_recompile = FALSE,
           cpp_options = list(stan_threads = TRUE),
           include_paths = include_paths
         )
@@ -513,6 +535,11 @@ sample_safe <- function(model, fx, ...) {
   )
 }
 
+
+cmdstan_model_needs_rebuild <- function(message) {
+  grepl("Model not compiled", message, fixed = TRUE) ||
+    grepl("executable is out of date", message, ignore.case = TRUE)
+}
 
 sample_fx <- function(model, ...) {
   model$sample(...)

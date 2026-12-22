@@ -24,13 +24,19 @@ test_that("cache_stan_model parameter works correctly", {
   
   # Test with default cache_stan_model (should use default)
   expect_no_error({
-    model <- sccomp:::load_model("glm_multi_beta_binomial", threads = 1)
+    default_model <- sccomp:::load_model("glm_multi_beta_binomial", threads = 1)
   })
   
-  # Test with custom cache_stan_model
+  # A custom cache_dir stores a separate RDS. The executable stays beside the
+  # installed Stan file, so this compile must not stale the default model.
   expect_no_error({
-    model <- sccomp:::load_model("glm_multi_beta_binomial", cache_dir = test_cache_dir, threads = 1)
+    custom_model <- sccomp:::load_model("glm_multi_beta_binomial", cache_dir = test_cache_dir, threads = 1)
   })
+  if (is.function(default_model$is_current)) {
+    expect_true(default_model$is_current())
+  }
+  expect_true(file.exists(default_model$exe_file()))
+  expect_identical(default_model$exe_file(), custom_model$exe_file())
   
   # Verify that the cache directory was created with the sccomp version
   expect_true(dir.exists(expected_cache_dir))
