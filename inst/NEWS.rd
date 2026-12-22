@@ -9,6 +9,7 @@
     \item Fixed variational Bayes for \pkg{cmdstanr} \code{1.0.0}: \code{vb_iterative()} now passes \code{draws=} into \code{CmdStanModel$variational()} instead of the removed \code{output_samples=} argument. The previous unused-argument error was misreported as \dQuote{variational Bayes did not converge after 5 attempts}.
     \item Stan fits and generated quantities now pass only the data names declared by the model being called. R-only fields such as \code{random_effect_design_terms} and \code{factor_parameter_dictionary} stay on the full model-input list. \pkg{cmdstanr} \code{1.0.0} rejects character data-frame columns even when the Stan program does not declare that variable.
     \item \pkg{cmdstanr} is listed in \code{Suggests}, matching the existing \code{cmdstanr::} calls.
+    \item After each CmdStan run, sccomp calls \code{processx::supervisor_kill()} when that function is available. \pkg{cmdstanr} \code{1.0.0} starts CmdStan with \code{supervise = TRUE}, which leaves the processx supervisor fifos open. \code{R CMD check --as-cran} treats those leftover connections as an example error. The call is skipped when \pkg{processx} or \code{supervisor_kill()} is missing, including with \pkg{cmdstanr} \code{0.9}. \pkg{processx} is listed in \code{Suggests} because sccomp now calls it directly.
 }}
 
 \section{News in version 2.5.7}{

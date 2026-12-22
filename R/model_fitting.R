@@ -106,6 +106,9 @@ fit_model = function(
   if(inference_method == "hmc"){
 
  # tryCatch({
+    # cmdstanr 1.0 supervises this CmdStan process. Close the supervisor
+    # fifos before the fit returns, including when sample() errors.
+    on.exit(kill_cmdstan_supervisor(), add = TRUE)
     mod$sample(
         data = data_for_model[names(mod$variables()$data)],
         chains = chains,
@@ -542,17 +545,42 @@ cmdstan_model_needs_rebuild <- function(message) {
 }
 
 sample_fx <- function(model, ...) {
+  on.exit(kill_cmdstan_supervisor(), add = TRUE)
   model$sample(...)
 }
 
 pathfinder_fx <- function(model, ...) {
+  on.exit(kill_cmdstan_supervisor(), add = TRUE)
   model$pathfinder(...)
 }
 
 variational_fx <- function(model, ...) {
+  on.exit(kill_cmdstan_supervisor(), add = TRUE)
   model$variational(...)
 }
 
 generate_quantities_fx <- function(model, ...) {
+  on.exit(kill_cmdstan_supervisor(), add = TRUE)
   model$generate_quantities(...)
+}
+
+# cmdstanr 1.0 starts CmdStan with supervise = TRUE. processx then keeps
+# the supervisor stdin and stdout fifos open for the rest of the R session.
+# R CMD check --as-cran fails an example when those connections are still
+# open. cmdstanr 0.9 does not start this supervisor. supervisor_kill() is a
+# no-op when the supervisor was never started.
+kill_cmdstan_supervisor <- function() {
+  if (!requireNamespace("processx", quietly = TRUE)) {
+    return(invisible(NULL))
+  }
+  if (!exists(
+    "supervisor_kill",
+    envir = asNamespace("processx"),
+    mode = "function",
+    inherits = FALSE
+  )) {
+    return(invisible(NULL))
+  }
+  processx::supervisor_kill()
+  invisible(NULL)
 }

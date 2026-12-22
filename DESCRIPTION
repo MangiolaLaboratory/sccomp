@@ -51,6 +51,7 @@ Suggests:
     tidySingleCellExperiment,
     bayesplot,
     cmdstanr,
+    processx,
     remotes
 Additional_repositories:
     https://stan-dev.r-universe.dev/
