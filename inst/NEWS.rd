@@ -1,14 +1,11 @@
 \name{NEWS}
 \title{News for Package \pkg{sccomp}}
 
-\section{News in version 2.5.9}{
-\itemize{
-    \item Fixed variational Bayes for \pkg{cmdstanr} \code{1.0.0}: \code{vb_iterative()} now passes \code{draws=} into \code{CmdStanModel$variational()} instead of the removed \code{output_samples=} argument. The previous unused-argument error was misreported as \dQuote{variational Bayes did not converge after 5 attempts}.
-}}
-
 \section{News in version 2.5.8}{
 \itemize{
     \item Fixed Stan model loading for \pkg{cmdstanr} \code{1.0.0}: \code{load_model()} now calls \code{cmdstanr::cmdstan_model()} directly instead of \code{instantiate::stan_package_model()}. instantiate \code{0.2.3} always forwards \code{compile=} (removed in cmdstanr 1.0.0) into \code{cmdstan_model()}, so omitting \code{compile=} from the sccomp call is not enough. \code{sample_safe()} recreates the model via \code{cmdstan_model()} instead of the removed \code{CmdStanModel} compile method. No instantiate version bump required.
+    \item Pathfinder in \code{vb_iterative()} now passes \code{threads=} instead of the deprecated \code{num_threads=} argument (\pkg{cmdstanr} \code{1.0.0}).
+    \item Fixed variational Bayes for \pkg{cmdstanr} \code{1.0.0}: \code{vb_iterative()} now passes \code{draws=} into \code{CmdStanModel$variational()} instead of the removed \code{output_samples=} argument. The previous unused-argument error was misreported as \dQuote{variational Bayes did not converge after 5 attempts}.
 }}
 
 \section{News in version 2.5.7}{
