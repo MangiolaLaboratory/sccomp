@@ -358,7 +358,7 @@ test_that("multilevel multi beta binomial from Seurat with intercept and continu
       cores = 1,
       mcmc_seed = 42,   
       max_sampling_iterations = n_iterations,
-      inference_method = "hmc", verbose=FALSE
+      inference_method = "hmc", verbose=TRUE
     )
 
     expect_true(
