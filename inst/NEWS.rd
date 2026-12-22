@@ -1,6 +1,11 @@
 \name{NEWS}
 \title{News for Package \pkg{sccomp}}
 
+\section{News in version 2.5.8}{
+\itemize{
+    \item Fixed Stan model loading for \pkg{cmdstanr} \code{1.0.0}: \code{load_model()} now calls \code{cmdstanr::cmdstan_model()} directly instead of \code{instantiate::stan_package_model()}. instantiate \code{0.2.3} always forwards \code{compile=} (removed in cmdstanr 1.0.0) into \code{cmdstan_model()}, so omitting \code{compile=} from the sccomp call is not enough. \code{sample_safe()} recreates the model via \code{cmdstan_model()} instead of the removed \code{CmdStanModel} compile method. No instantiate version bump required.
+}}
+
 \section{News in version 2.5.7}{
 \itemize{
     \item Fixed Stan model compilation for \pkg{cmdstanr} \code{0.9.0.9000+} by compiling through \code{instantiate::stan_package_model(..., cpp_options = list(stan_threads = TRUE))} only. \code{load_model()} no longer calls \code{stan_package_compile(..., threads = ...)}, which forwarded the removed \code{threads} argument into \code{CmdStanModel$compile()}.
