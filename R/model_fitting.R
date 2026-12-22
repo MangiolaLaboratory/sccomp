@@ -409,7 +409,8 @@ vb_iterative = function(model,
           sample_safe(
             variational_fx,
             data = data,
-            output_samples = output_samples,
+            # cmdstanr 1.0.0 renamed output_samples -> draws
+            draws = output_samples,
             iter = iter,
             tol_rel_obj = tol_rel_obj,
             output_dir = output_dir,
