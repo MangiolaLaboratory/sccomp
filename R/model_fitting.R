@@ -70,7 +70,8 @@ fit_model = function(
   }
 
   # Random effect inits - one per non-empty random-effect slot.
-  # Each slot gets zero-initialised raws + an identity-like correlation Cholesky.
+  # Each slot gets zero-initialised raws and the identity Cholesky factor
+  # of an identity correlation matrix, repeated for each of the M groups.
   if (data_for_model$n_random_eff > 0) {
     init_list$zero_random_effect = rep(0, size = 1) |> as.array()
     
@@ -82,8 +83,12 @@ fit_model = function(
         matrix(0, data_for_model$ncol_X_random_eff[k], data_for_model$M)
       init_list[[paste0("random_effect_sigma_raw_", k)]] =
         matrix(0, data_for_model$M, K)
-      init_list[[paste0("sigma_correlation_factor_", k)]] =
-        array(0, dim = c(data_for_model$M, K, K))
+      # Constrained Cholesky factor of an identity correlation matrix.
+      sigma_correlation_init = array(0, dim = c(data_for_model$M, K, K))
+      for (factor_index in seq_len(K)) {
+        sigma_correlation_init[, factor_index, factor_index] = 1
+      }
+      init_list[[paste0("sigma_correlation_factor_", k)]] = sigma_correlation_init
     }
   }
 
