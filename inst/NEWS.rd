@@ -3,11 +3,8 @@
 
 \section{News in version 2.5.8}{
 \itemize{
-    \item Fixed Stan model loading for \pkg{cmdstanr} 1.0 by calling \code{cmdstanr::cmdstan_model()} directly.
+    \item Stan calls and their helpers now comply with \pkg{CmdStanR} 1.0: models are loaded with \code{cmdstan_model()}, pathfinder uses \code{threads}, variational inference uses \code{draws}, and only declared Stan data names are passed.
     \item Cached Stan models are reused when the compiled executable is still current.
-    \item Pathfinder now passes \code{threads=} instead of \code{num_threads=}.
-    \item Variational inference now passes \code{draws=} instead of \code{output_samples=}.
-    \item Stan calls now pass only the data names declared by the model.
     \item Random-effect Cholesky factors are initialised to the identity matrix.
     \item Portable fits now remove the Stan draws directory after the draw files are deleted.
     \item Update package dependencies: Suggests, Imports, C++17, and the LICENSE declaration.
