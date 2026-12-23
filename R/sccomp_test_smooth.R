@@ -296,7 +296,7 @@ build_smooth_test_newdata <- function(fit, smooth, from_grid, to_grid, at, .samp
   other_covs <- setdiff(unique(c(covariates, random_effect_groupings)), smooth)
 
   # Defaults for non-varied covariates: `at` override, else first observed.
-  ref_row <- count_data |> distinct(!!.sample, .keep_all = TRUE) |> head(1)
+  ref_row <- count_data |> distinct(!!.sample, .keep_all = TRUE) |> utils::head(1)
   cov_value <- function(v) {
     if (!is.null(at) && v %in% names(at)) return(at[[v]])
     if (v %in% colnames(count_data)) return(ref_row[[v]])

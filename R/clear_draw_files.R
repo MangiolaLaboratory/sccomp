@@ -140,3 +140,77 @@ clear_draw_files <- function(output_directory = "sccomp_draws_files",
   ))
 }
 
+draw_directory_snapshot <- function(output_directory) {
+  if (!dir.exists(output_directory)) {
+    return(character())
+  }
+  list.files(
+    output_directory,
+    full.names = TRUE,
+    recursive = TRUE,
+    all.files = TRUE,
+    no.. = TRUE
+  )
+}
+
+fit_draw_files <- function(fit) {
+  if (is.null(fit)) {
+    return(character())
+  }
+  files <- tryCatch(
+    fit$output_files(include_failed = TRUE),
+    error = function(e) character()
+  )
+  files[file.exists(files)]
+}
+
+remove_draw_directory_if_empty <- function(output_directory) {
+  if (!dir.exists(output_directory)) {
+    return(invisible(FALSE))
+  }
+  leftover <- list.files(output_directory, all.files = TRUE, no.. = TRUE)
+  if (length(leftover) == 0) {
+    unlink(output_directory, recursive = TRUE)
+    return(invisible(TRUE))
+  }
+  invisible(FALSE)
+}
+
+# Portable fits cache draws in memory, then remove this run's Stan output.
+# The directory itself is removed when nothing else is left in it.
+cleanup_portable_draw_files <- function(fits, output_directory, verbose = FALSE) {
+  if (!dir.exists(output_directory)) {
+    return(invisible(NULL))
+  }
+  files_deleted <- unique(unlist(lapply(fits, fit_draw_files), use.names = FALSE))
+  files_deleted <- files_deleted[file.exists(files_deleted)]
+  if (length(files_deleted) > 0) {
+    file.remove(files_deleted)
+    if (isTRUE(verbose)) {
+      message(sprintf(
+        "sccomp says: auto-cleanup removed %d draw files from '%s'",
+        length(files_deleted),
+        output_directory
+      ))
+    }
+  }
+  remove_draw_directory_if_empty(output_directory)
+  invisible(NULL)
+}
+
+# A fit that errors never returns output_files(). Remove only files created
+# after the snapshot so a pre-existing draw directory is left intact.
+cleanup_failed_portable_draws <- function(output_directory, files_before) {
+  if (!dir.exists(output_directory)) {
+    return(invisible(NULL))
+  }
+  files_now <- draw_directory_snapshot(output_directory)
+  new_files <- setdiff(files_now, files_before)
+  new_files <- new_files[file.exists(new_files) & !dir.exists(new_files)]
+  if (length(new_files) > 0) {
+    file.remove(new_files)
+  }
+  remove_draw_directory_if_empty(output_directory)
+  invisible(NULL)
+}
+

@@ -85,7 +85,7 @@ plot.sccomp_tbl <- function(
         ~ {
           
           # If variable is continuous
-          if(attr(x, "count_data") |> select(all_of(.x)) |> pull(1) |> is("numeric"))
+          if(attr(x, "count_data") |> select(all_of(.x)) |> pull(1) |> methods::is("numeric"))
             my_plot =
               sccomp_scatterplot(
                 .data = x,

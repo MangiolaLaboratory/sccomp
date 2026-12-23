@@ -3,6 +3,7 @@ library(sccomp)
 
 estimate_for_alpha_normalisation_tests <- function(output_directory, bimodal = FALSE) {
   data("counts_obj", package = "sccomp", envir = environment())
+  # Custom RDS cache only. The executable remains beside the installed Stan file.
   cache_dir <- file.path(output_directory, "stan_cache")
   dir.create(cache_dir, recursive = TRUE, showWarnings = FALSE)
 

@@ -139,8 +139,15 @@ sccomp_remove_outliers.sccomp_tbl = function(.estimate,
                                              variational_inference = NULL,
                                              ...
 ) {
-  
-  
+
+  draw_files_before <- draw_directory_snapshot(output_directory)
+  portable_draws_cleaned <- FALSE
+  on.exit({
+    if (isTRUE(portable) && !isTRUE(portable_draws_cleaned)) {
+      cleanup_failed_portable_draws(output_directory, draw_files_before)
+    }
+  }, add = TRUE)
+
   # DEPRECATION OF approximate_posterior_inference
   if (is_present(approximate_posterior_inference) & !is.null(approximate_posterior_inference)) {
     deprecate_warn("1.7.7", "sccomp::sccomp_estimate(approximate_posterior_inference = )", details = "The argument approximate_posterior_inference is now deprecated please use variational_inference. By default variational_inference value is inferred from approximate_posterior_inference.")
@@ -195,44 +202,46 @@ sccomp_remove_outliers.sccomp_tbl = function(.estimate,
     attr(.estimate , "fit")$draws(format = "matrix"),
     
     # This is for the new data generation with selected factors to do adjustment
-    data = 
-      data_for_model |> 
-      c(
-        list(
-          # Add subset of coefficients
-          X_original = data_for_model$X,
-          N_original = data_for_model$N,
-          length_X_which = ncol(data_for_model$X),
-          length_XA_which = ncol(data_for_model$XA),
-          X_which = seq_len(ncol(data_for_model$X)) |> as.array(),
-          XA_which = seq_len(ncol(data_for_model$Xa)) |> as.array(),
-          
-          # Per-slot random-effect pass-throughs (the outlier model uses the
-          # same design, so X_random_effect_which_k is just an identity over
-          # the slot's columns; unseen matrices are empty).
-          ncol_X_random_eff_new        = data_for_model$ncol_X_random_eff,
-          length_X_random_effect_which = data_for_model$ncol_X_random_eff,
-          ncol_X_random_eff_unseen     = rep(0L, N_RE_SLOTS),
-          
-          create_intercept = FALSE
-        ),
-        # Identity which-indices per slot, generated programmatically
-        setNames(
-          lapply(seq_len(N_RE_SLOTS), function(k)
-            seq_len(data_for_model$ncol_X_random_eff[k]) |> as.array()),
-          paste0("X_random_effect_which_", seq_len(N_RE_SLOTS))
-        ),
-        # Empty unseen design matrices per slot
-        setNames(
-          replicate(N_RE_SLOTS, matrix(0, nrow = nrow(data_for_model$X), ncol = 0),
-                    simplify = FALSE),
-          paste0("X_random_effect_", seq_len(N_RE_SLOTS), "_unseen")
+    data = {
+      gq_data <- data_for_model |>
+        c(
+          list(
+            # Add subset of coefficients
+            X_original = data_for_model$X,
+            N_original = data_for_model$N,
+            length_X_which = ncol(data_for_model$X),
+            length_XA_which = ncol(data_for_model$XA),
+            X_which = seq_len(ncol(data_for_model$X)) |> as.array(),
+            XA_which = seq_len(ncol(data_for_model$Xa)) |> as.array(),
+
+            # Per-slot random-effect pass-throughs (the outlier model uses the
+            # same design, so X_random_effect_which_k is just an identity over
+            # the slot's columns; unseen matrices are empty).
+            ncol_X_random_eff_new        = data_for_model$ncol_X_random_eff,
+            length_X_random_effect_which = data_for_model$ncol_X_random_eff,
+            ncol_X_random_eff_unseen     = rep(0L, N_RE_SLOTS),
+
+            create_intercept = FALSE
+          ),
+          # Identity which-indices per slot, generated programmatically
+          stats::setNames(
+            lapply(seq_len(N_RE_SLOTS), function(k)
+              seq_len(data_for_model$ncol_X_random_eff[k]) |> as.array()),
+            paste0("X_random_effect_which_", seq_len(N_RE_SLOTS))
+          ),
+          # Empty unseen design matrices per slot
+          stats::setNames(
+            replicate(N_RE_SLOTS, matrix(0, nrow = nrow(data_for_model$X), ncol = 0),
+                      simplify = FALSE),
+            paste0("X_random_effect_", seq_len(N_RE_SLOTS), "_unseen")
+          )
         )
-      ),
+      gq_data[names(mod_rng$variables()$data)]
+    },
     
     parallel_chains = ifelse(
       inference_method %in% c("variational", "pathfinder") | 
-        attr(.estimate , "fit") |> is("CmdStanPathfinder"),
+        attr(.estimate , "fit") |> methods::is("CmdStanPathfinder"),
       1, 
       attr(.estimate , "fit")$num_chains()
     ), 
@@ -352,34 +361,37 @@ sccomp_remove_outliers.sccomp_tbl = function(.estimate,
     fit2$draws(format = "matrix"),
     
     # This is for the new data generation with selected factors to do adjustment
-    data = data_for_model |> c(
-      list(
-        # Add subset of coefficients
-        X_original = data_for_model$X,
-        N_original = data_for_model$N,
-        length_X_which = ncol(data_for_model$X),
-        length_XA_which = ncol(data_for_model$XA),
-        X_which = seq_len(ncol(data_for_model$X)) |> as.array(),
-        XA_which = seq_len(ncol(data_for_model$Xa)) |> as.array(),
-        
-        # Per-slot random-effect pass-throughs (see notes in the first call site)
-        ncol_X_random_eff_new        = data_for_model$ncol_X_random_eff,
-        length_X_random_effect_which = data_for_model$ncol_X_random_eff,
-        ncol_X_random_eff_unseen     = rep(0L, N_RE_SLOTS),
-        
-        create_intercept = FALSE
-      ),
-      setNames(
-        lapply(seq_len(N_RE_SLOTS), function(k)
-          seq_len(data_for_model$ncol_X_random_eff[k]) |> as.array()),
-        paste0("X_random_effect_which_", seq_len(N_RE_SLOTS))
-      ),
-      setNames(
-        replicate(N_RE_SLOTS, matrix(0, nrow = nrow(data_for_model$X), ncol = 0),
-                  simplify = FALSE),
-        paste0("X_random_effect_", seq_len(N_RE_SLOTS), "_unseen")
+    data = {
+      gq_data <- data_for_model |> c(
+        list(
+          # Add subset of coefficients
+          X_original = data_for_model$X,
+          N_original = data_for_model$N,
+          length_X_which = ncol(data_for_model$X),
+          length_XA_which = ncol(data_for_model$XA),
+          X_which = seq_len(ncol(data_for_model$X)) |> as.array(),
+          XA_which = seq_len(ncol(data_for_model$Xa)) |> as.array(),
+
+          # Per-slot random-effect pass-throughs (see notes in the first call site)
+          ncol_X_random_eff_new        = data_for_model$ncol_X_random_eff,
+          length_X_random_effect_which = data_for_model$ncol_X_random_eff,
+          ncol_X_random_eff_unseen     = rep(0L, N_RE_SLOTS),
+
+          create_intercept = FALSE
+        ),
+        stats::setNames(
+          lapply(seq_len(N_RE_SLOTS), function(k)
+            seq_len(data_for_model$ncol_X_random_eff[k]) |> as.array()),
+          paste0("X_random_effect_which_", seq_len(N_RE_SLOTS))
+        ),
+        stats::setNames(
+          replicate(N_RE_SLOTS, matrix(0, nrow = nrow(data_for_model$X), ncol = 0),
+                    simplify = FALSE),
+          paste0("X_random_effect_", seq_len(N_RE_SLOTS), "_unseen")
+        )
       )
-    ),
+      gq_data[names(mod_rng$variables()$data)]
+    },
     
     parallel_chains = ifelse(inference_method %in% c("variational", "pathfinder"), 1, fit2$num_chains()), 
     threads_per_chain = cores,
@@ -512,18 +524,12 @@ sccomp_remove_outliers.sccomp_tbl = function(.estimate,
   # Auto-cleanup draw files if requested
   if (portable) {
     estimate_tibble <- incorporate_parameters_into_sccomp_object(estimate_tibble)
-    
-    if (dir.exists(output_directory)) {
-      files_deleted <- attr(estimate_tibble, "fit")$output_files(include_failed = TRUE)
-      files_deleted <- files_deleted[file.exists(files_deleted)]
-      if (length(files_deleted) > 0) {
-        file.remove(files_deleted)
-        if (verbose) {
-          message(sprintf("sccomp says: auto-cleanup removed %d draw files from '%s'", 
-                         length(files_deleted), output_directory))
-        }
-      }
-    }
+    cleanup_portable_draw_files(
+      list(fit2, attr(estimate_tibble, "fit")),
+      output_directory,
+      verbose = verbose
+    )
+    portable_draws_cleaned <- TRUE
   }
   
   estimate_tibble

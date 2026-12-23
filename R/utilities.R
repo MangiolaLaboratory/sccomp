@@ -77,7 +77,7 @@ check_and_install_packages <- function(packages) {
   rlang::check_installed(
     pkg = packages,
     action = function(...) {
-      install.packages(..., repos = getOption("repos"))
+      utils::install.packages(..., repos = getOption("repos"))
     }
   )
 }
@@ -1948,7 +1948,7 @@ drop_environment <- function(obj) {
 #' @noRd
 print_red_tibble <- function(tbl) {
   # Capture the console output of printing the tibble
-  example_text <- capture.output(print(tbl))
+  example_text <- utils::capture.output(print(tbl))
   
   # Combine all lines into one block and colour it in red
   red(paste(example_text, collapse = "\n"))

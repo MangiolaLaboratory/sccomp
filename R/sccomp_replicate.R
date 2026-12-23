@@ -188,7 +188,7 @@ prepare_replicate_data = function(X,
   
   
   # If seurat
-  else if(new_data |> is("Seurat")) new_data = new_data[[]]
+  else if(methods::is(new_data, "Seurat")) new_data = new_data[[]]
   
   # Check if the input new data is not suitable
   if(!parse_formula(formula_composition) %in% colnames(new_data) |> all())
@@ -296,7 +296,7 @@ prepare_replicate_data = function(X,
   X_which =
     colnames(new_X) |>
     match(colnames(X)) |>
-    na.omit() |>
+    stats::na.omit() |>
     as.array()
   
   # Variability
@@ -319,7 +319,7 @@ prepare_replicate_data = function(X,
   XA_which =
     colnames(new_Xa) |>
     match(colnames(Xa)) |>
-    na.omit() |>
+    stats::na.omit() |>
     as.array()
   
   # If I want to replicate data with intercept and I don't have intercept in my fit
@@ -624,7 +624,7 @@ replicate_data = function(.data,
   mod_rng |> sample_safe(
     generate_quantities_fx,
     draws_matrix,
-    data = model_input,
+    data = model_input[names(mod_rng$variables()$data)],
     seed = mcmc_seed, 
     threads_per_chain = 1
   )
