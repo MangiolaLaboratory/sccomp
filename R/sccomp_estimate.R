@@ -578,8 +578,15 @@ sccomp_estimate.data.frame <- function(.data,
                                        .cell_group = NULL,
                                        .abundance = NULL,
                                        exclude_priors = NULL) {
-  
-  
+
+  draw_files_before <- draw_directory_snapshot(output_directory)
+  portable_draws_cleaned <- FALSE
+  on.exit({
+    if (isTRUE(portable) && !isTRUE(portable_draws_cleaned)) {
+      cleanup_failed_portable_draws(output_directory, draw_files_before)
+    }
+  }, add = TRUE)
+
   .count <- enquo(.count)
   .sample <- enquo(.sample)
   .cell_group <- enquo(.cell_group)
@@ -743,18 +750,8 @@ sccomp_estimate.data.frame <- function(.data,
   # Auto-cleanup draw files if requested
   if (portable) {
     res <- incorporate_parameters_into_sccomp_object(res)
-    
-    if (dir.exists(output_directory)) {
-      files_deleted <- attr(res, "fit")$output_files(include_failed = TRUE)
-      files_deleted <- files_deleted[file.exists(files_deleted)]
-      if (length(files_deleted) > 0) {
-        file.remove(files_deleted)
-        if (verbose) {
-          message(sprintf("sccomp says: auto-cleanup removed %d draw files from '%s'", 
-                         length(files_deleted), output_directory))
-        }
-      }
-    }
+    cleanup_portable_draw_files(list(attr(res, "fit")), output_directory, verbose = verbose)
+    portable_draws_cleaned <- TRUE
   }
   
   res |>
@@ -930,8 +927,8 @@ sccomp_glm_data_frame_counts = function(.data,
   check_minimum_cell_groups(.data, !!.cell_group)
   
   # Check that count is integer
-  if(.data %>% pull(!!.count) %>% is("integer")) message(sprintf("sccomp says: %s column is an integer. The sum-constrained beta binomial model will be used", quo_name(.count)))
-  else if(.data %>% pull(!!.count) %>% is("integer") |> not() & .data %>% pull(!!.count) |> dplyr::between(0, 1) |> all()) message(sprintf("sccomp says: %s column is a proportion. The sum-constrained beta model will be used. When possible using counts is preferred as the binomial noise component is often dominating for rare groups (e.g. rare cell types).", quo_name(.count)))
+  if(.data %>% pull(!!.count) %>% methods::is("integer")) message(sprintf("sccomp says: %s column is an integer. The sum-constrained beta binomial model will be used", quo_name(.count)))
+  else if(.data %>% pull(!!.count) %>% methods::is("integer") |> not() & .data %>% pull(!!.count) |> dplyr::between(0, 1) |> all()) message(sprintf("sccomp says: %s column is a proportion. The sum-constrained beta model will be used. When possible using counts is preferred as the binomial noise component is often dominating for rare groups (e.g. rare cell types).", quo_name(.count)))
   else stop(sprintf("sccomp: `%s` column must be an integer or a proportion", quo_name(.count)))
   
   # Check if columns exist
@@ -991,11 +988,11 @@ sccomp_glm_data_frame_counts = function(.data,
   if(quo_is_symbolic(.sample_cell_group_pairs_to_exclude)){
     
     # Error if not logical
-    if(.data |> pull(!!.sample_cell_group_pairs_to_exclude) |> is("logical") |> not())
+    if(.data |> pull(!!.sample_cell_group_pairs_to_exclude) |> methods::is("logical") |> not())
       stop(glue("sccomp says: {quo_name(.sample_cell_group_pairs_to_exclude)} must be logical"))
     
     # Error if not consistent to sample/cell group
-    if(.data |> count(!!.sample, !!.cell_group, name = "n") |> filter(n>1) |> nrow() |> gt(0))
+    if(.data |> count(!!.sample, !!.cell_group, name = "n") |> filter(n>1) |> nrow() > 0)
       stop(glue("sccomp says: {quo_name(.sample_cell_group_pairs_to_exclude)} must be unique with .sample/.cell_group pairs. You might have a .sample/.cell_group pair with both TRUE and FALSE {quo_name(.sample_cell_group_pairs_to_exclude)}."))
     
   } else {
@@ -1128,7 +1125,7 @@ sccomp_glm_data_frame_counts = function(.data,
     add_attr(parse_formula(formula_composition), "factors" )
   
   
-  if(inference_method %in% c("variational") && max(na.omit(estimate_tibble$c_rhat)) > 4)
+  if(inference_method %in% c("variational") && max(stats::na.omit(estimate_tibble$c_rhat)) > 4)
     warning("sccomp says: using variational inference, c_rhat resulted too high for some parameters, indicating lack of convergence of the model. We reccomend using inference_method = \"hmc\" to use the state-of-the-art (although slower) HMC sampler.")
   
   estimate_tibble

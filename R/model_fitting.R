@@ -93,7 +93,7 @@ fit_model = function(
   }
 
   init = map(1:chains, ~ init_list) %>%
-    setNames(as.character(1:chains))
+    stats::setNames(as.character(1:chains))
 
   #output_directory = "sccomp_draws_files"
   dir.create(output_directory, showWarnings = FALSE)
@@ -136,8 +136,8 @@ fit_model = function(
     
   } else{
     
-    if(inference_method=="pathfinder") init = pf
-    else if(inference_method=="variational") init = list(init_list)
+    # Pathfinder does not use this init list; vb_iterative() leaves init unset.
+    if(inference_method=="variational") init = list(init_list)
     
     vb_iterative(
       mod,
@@ -165,17 +165,6 @@ fit_model = function(
   
 }
 
-get_model_from_data = function(file_compiled_model, model_code){
-  if(file.exists(file_compiled_model))
-    readRDS(file_compiled_model)
-  else {
-    model_generate = stan_model(model_code = model_code)
-    model_generate  %>% saveRDS(file_compiled_model)
-    model_generate
-    
-  }
-}
-
 #' Load, Compile, and Cache a Stan Model
 #'
 #' Loads a cached CmdStan model when available. Otherwise locates the Stan
@@ -201,7 +190,7 @@ get_model_from_data = function(file_compiled_model, model_code){
 load_model <- function(name, cache_dir = sccomp_stan_models_cache_dir, force=FALSE, threads = 1) {
 
   # Handle cache directory - always add version to ensure version isolation
-  sccomp_version <- as.character(packageVersion("sccomp"))
+  sccomp_version <- as.character(utils::packageVersion("sccomp"))
   cache_dir <- file.path(cache_dir, sccomp_version)
 
   # RDS compiled model
@@ -342,7 +331,7 @@ check_and_install_cmdstanr <- function() {
       ),
 
       # I have to see if Bioconductor is compatible with this
-      action = function(...) install.packages(..., repos = c('https://stan-dev.r-universe.dev', 'https://cloud.r-project.org'))
+      action = function(...) utils::install.packages(..., repos = c('https://stan-dev.r-universe.dev', 'https://cloud.r-project.org'))
     )
   #   ,
   #   error = function(e) {

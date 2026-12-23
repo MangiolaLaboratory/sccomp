@@ -101,7 +101,7 @@ sccomp_predict.sccomp_tbl = function(fit,
     .subset(!!.sample)
   
   # If seurat
-  else if(new_data |> is("Seurat")) 
+  else if(new_data |> methods::is("Seurat")) 
     new_data = new_data[[]] 
   
   sample_names =

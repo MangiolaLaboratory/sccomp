@@ -22,7 +22,7 @@ check_if_count_integer = function(.data, .count){
   .count = enquo(.count)
 
   # Check if the counts column is an integer
-  if (!.data %>% pull(!!.count) %>% is("integer"))
+  if (!.data %>% pull(!!.count) %>% methods::is("integer"))
     stop(
       sprintf(
         "The column %s must be of class integer. You can do as mutate(`%s` = as.integer(`%s`))",
@@ -84,12 +84,12 @@ check_if_columns_right_class = function(.data, .sample, .cell_group){
   # Check that sample and cell_type is chr of factor
   if(
     !(
-      .data %>% pull(!!.sample) %>% is("character") |
-      .data %>% pull(!!.sample) %>% is("factor")
+      .data %>% pull(!!.sample) %>% methods::is("character") |
+      .data %>% pull(!!.sample) %>% methods::is("factor")
     ) |
     !(
-      .data %>% pull(!!.cell_group) %>% is("character") |
-      .data %>% pull(!!.cell_group) %>% is("factor")
+      .data %>% pull(!!.cell_group) %>% methods::is("character") |
+      .data %>% pull(!!.cell_group) %>% methods::is("factor")
     )
   ) stop(sprintf("sccomp says: the columns %s and %s must be of class character or factor", quo_name(.sample), quo_name(.cell_group)))
 

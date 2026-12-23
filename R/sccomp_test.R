@@ -548,7 +548,7 @@ add_random_effect_draws = function(draws, contrasts, model_input, slot_idx, fit)
   } else {
     re_draws = re_draws |>
       pivot_wider(names_from = C, values_from = .value) %>%
-      setNames(colnames(.)[1:5] |> c(re_covariates))
+      stats::setNames(colnames(.)[1:5] |> c(re_covariates))
   }
   
   new_draws =
@@ -714,7 +714,7 @@ get_variability_contrast_draws = function(.data, contrasts){
     draws =
     draws |>  
     pivot_wider(names_from = C, values_from = .value) %>%
-    setNames(colnames(.)[1:5] |> c(variability_covariates)) |>
+    stats::setNames(colnames(.)[1:5] |> c(variability_covariates)) |>
     select( -.variable) 
   
   # If I have constrasts calculate
@@ -905,7 +905,7 @@ draws_to_statistics = function(draws, false_positive_rate, test_composition_abov
   
   # Setting up names separately because |> is not flexible enough
   draws |>
-    setNames(c(colnames(draws)[1:3], sprintf("%s%s", prefix, colnames(draws)[4:ncol(draws)])))
+    stats::setNames(c(colnames(draws)[1:3], sprintf("%s%s", prefix, colnames(draws)[4:ncol(draws)])))
 }
 
 mutate_ignore_error = function(x, ...){
